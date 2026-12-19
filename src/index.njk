@@ -26,7 +26,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
     <ul class="ways">
       <li>
         <h3>Book a court</h3>
-        <p>Reserve a court for your group through CourtReserve. Weekday evenings and weekend mornings are the busiest.</p>
+        <p>Reserve a court for your group through CourtReserve.</p>
         <a href="{{ '/book/' | u }}">How booking works</a>
       </li>
       <li>
@@ -63,15 +63,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
       <h3>Hours</h3>
       <p class="price" style="font-size:2.2rem">{{ site.hours.label }}</p>
       <p class="muted small">{{ site.hours.note }}</p>
-      <h3 class="mt-2">Peak hours</h3>
-      <table>
-        <tbody>
-          {%- for p in site.peak_hours %}
-          <tr><td>{{ p.days }}</td><td class="time">{{ p.time }}</td></tr>
-          {%- endfor %}
-        </tbody>
-      </table>
-      <p class="small muted mt-1">Court rates are higher at peak times. You'll see the exact price in CourtReserve before you pay.</p>
+      <p class="small muted mt-1">You'll see the exact court price in CourtReserve before you pay.</p>
     </div>
   </div>
 </section>

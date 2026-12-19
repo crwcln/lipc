@@ -8,7 +8,7 @@ The site for longislandpickleballcenter.com. Court booking stays on CourtReserve
 2. Open the `lipc` repository.
 3. Pick what you want to change in the left menu:
    - **Announcements**: the yellow bar at the top of every page. Give each one a *Show from* and *Hide after* date. It disappears by itself after the end date, so old promos never get left up.
-   - **Hours & contact**: hours, peak hours, phone numbers, email, address, social links, homepage photo.
+   - **Hours & contact**: hours, phone numbers, email, address, social links, homepage photo.
    - **Lesson prices**: lesson packages and prices.
    - **Coaches**: add, remove or reorder coaches, swap photos, edit bios.
    - **Junior program**: season, weekly session times, elite team roster, summer camp status.

@@ -26,12 +26,6 @@ hours:
   label: 7 AM – midnight, every day
   note: Opening and closing can shift with the first and last court booking of the day.
 
-peak_hours:
-  - days: Monday – Friday
-    time: 5 PM – 9 PM
-  - days: Saturday – Sunday
-    time: 8 AM – 12 PM
-
 instagram: https://www.instagram.com/long_island_pickleball_center/
 instagram_handle: "@long_island_pickleball_center"
 facebook: https://www.facebook.com/people/Long-Island-Pickleball-Center-LIPC/61573209382518/
