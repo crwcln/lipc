@@ -1,7 +1,7 @@
 # Booking details. Edit in Pages CMS under "Booking & courts".
 booking_steps:
   - title: Create a free CourtReserve account
-    text: Use the LIPC portal. It takes a minute.
+    text: Use the LIPC portal on CourtReserve. It takes about a minute.
   - title: Choose your account type
     text: Pick "Free Membership", or "Wellhub Members Only" if you're on Wellhub. Accounts inactive for 60 days are suspended.
   - title: Pick a court, day and time
@@ -9,13 +9,13 @@ booking_steps:
 
 courts:
   - name: Courts 1–5
-    detail: Extra wide, with more room around the court.
+    detail: Extra wide, with more room around the court
   - name: Courts 6 and 8
-    detail: Standard, with 4 ft of space at the sides.
+    detail: Standard, with 4 ft of space at the sides
   - name: Court 7A
-    detail: Standard court.
+    detail: Standard court
   - name: Table tennis
-    detail: One table, bookable like a court.
+    detail: One table, bookable like a court
 
 rules:
   - title: Cancel 24 hours ahead

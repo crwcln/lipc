@@ -19,8 +19,8 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
       <h2>How it works</h2>
       <ol class="steps mt-2">
         <li><strong>Send your request</strong>Tell us the day, time and number of courts you want.</li>
-        <li><strong>We check availability</strong>Our team reviews your preferred schedule against court availability.</li>
-        <li><strong>We confirm</strong>Expect to hear from us within {{ policies.seasonal.reply_time }} with next steps.</li>
+        <li><strong>We check the schedule</strong>We see whether your day, time and number of courts are free for the season.</li>
+        <li><strong>We confirm</strong>You hear back within {{ policies.seasonal.reply_time }}.</li>
       </ol>
     </div>
     <div>
@@ -32,7 +32,7 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
       </ul>
       <div class="notice mt-2">
         <strong>Group leader needs a CourtReserve account</strong>
-        {{ policies.seasonal.requirement }} <a href="{{ site.courtreserve_book }}" rel="noopener">Create one here</a>.
+        {{ policies.seasonal.requirement }} <a href="{{ site.courtreserve_book }}" rel="noopener">Create a CourtReserve account</a>.
       </div>
     </div>
   </div>
@@ -70,18 +70,18 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
         <div class="field">
           <label for="s-length">Length <span class="req">*</span></label>
           <select id="s-length" name="length" required>
-            <option value="">Choose</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option>
+            <option value="">Choose a length</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option>
           </select>
         </div>
         <div class="field">
           <label for="s-courts">Number of courts <span class="req">*</span></label>
           <select id="s-courts" name="courts" required>
-            <option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+            <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
           </select>
         </div>
       </div>
       <div class="field">
-        <label for="s-backup">Backup day and time <span class="hint">Helps if your first choice is taken.</span></label>
+        <label for="s-backup">Backup day and time <span class="hint">In case your first choice is taken</span></label>
         <input id="s-backup" name="backup">
       </div>
       <div class="field">

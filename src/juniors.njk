@@ -99,7 +99,7 @@ description: Junior pickleball training in Melville, NY. Two-hour coached sessio
         </select>
       </div>
       <fieldset class="field" data-require-one>
-        <legend>Preferred times <span class="req">*</span> <span class="hint">Pick all that work.</span></legend>
+        <legend>Preferred times <span class="req">*</span> <span class="hint">Pick all that work</span></legend>
         <div class="choices">
           {%- for s in juniors.sessions %}{% set si = loop.index %}
           {%- for t in s.times %}
@@ -107,7 +107,7 @@ description: Junior pickleball training in Melville, NY. Two-hour coached sessio
           {%- endfor %}
           {%- endfor %}
         </div>
-        <p class="field-error small" style="color:var(--err)" hidden>Pick at least one time.</p>
+        <p class="field-error small" style="color:var(--err)" hidden>Pick at least one time</p>
       </fieldset>
       <div class="choices">
         <label><input type="checkbox" id="j-summer" name="summer_camp" value="Yes"> Tell me about summer camp</label>
