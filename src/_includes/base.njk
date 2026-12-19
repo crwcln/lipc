@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} | Indoor pickleball in Melville, NY{% endif %}</title>
-<meta name="claude:search" content="Website for Long Island Pickleball Center, an eight-court indoor pickleball facility in Melville, New York. Visitors check hours and peak times, book courts through CourtReserve, request private lessons, junior training or seasonal courts, and find directions. Deep purple and lime design matching the facility with photos of the courts, coaches and junior players.">
+{% if preview %}<meta name="claude:search" content="Website for Long Island Pickleball Center, an eight-court indoor pickleball facility in Melville, New York. Visitors check hours and peak times, book courts through CourtReserve, request private lessons, junior training or seasonal courts, and find directions. Deep purple and lime design matching the facility with photos of the courts, coaches and junior players.">{% endif %}
 <meta name="description" content="{{ description }}">
 {% if not preview %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
 <meta property="og:type" content="website">
@@ -13,7 +13,8 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:image" content="{{ site.hero_image | img(1200) }}">
 <meta name="theme-color" content="#23123a">
-<link rel="icon" href="{{ '/favicon.svg' | u }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon.png' | u }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | u }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
@@ -55,7 +56,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{{ '/' | u }}" aria-label="{{ site.name }}, home">
-      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7ee3f"/><g fill="#23123a"><circle cx="20" cy="9.5" r="2.6"/><circle cx="11" cy="15" r="2.6"/><circle cx="29" cy="15" r="2.6"/><circle cx="20" cy="20" r="2.6"/><circle cx="11" cy="25" r="2.6"/><circle cx="29" cy="25" r="2.6"/><circle cx="20" cy="30.5" r="2.6"/></g></svg>
+      <img src="{{ site.logo | img }}" alt="" width="32" height="56">
       <span>Long Island Pickleball Center<small>Melville, NY</small></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>

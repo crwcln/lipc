@@ -1,4 +1,4 @@
-/* Long Island Pickleball Center — site behaviour (no dependencies).
+/* Long Island Pickleball Center site behaviour (no dependencies).
  * Content (phones, hours, email) comes from the <body> data attributes,
  * which are rendered from src/_data/site.yml. Edit that file, not this one. */
 (function () {

@@ -69,6 +69,7 @@ content:
       - { name: facebook, label: Facebook link, type: string }
       - { name: courtreserve_book, label: CourtReserve booking link, type: string }
       - { name: courtreserve_events, label: CourtReserve events link, type: string }
+      - { name: logo, label: Logo, type: image }
       - { name: hero_image, label: Homepage photo, type: image }
       - { name: hero_image_alt, label: Homepage photo description, type: string }
       - { name: facility, label: Facility features, type: string, list: true }

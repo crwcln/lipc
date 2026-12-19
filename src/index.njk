@@ -8,56 +8,50 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
   <img class="hero__img" src="{{ site.hero_image | img(1600) }}" alt="" fetchpriority="high">
   <div class="wrap">
     <span class="status" data-open-status>{{ site.hours.label }}</span>
-    <h1>Indoor pickleball in Melville, <em>every day.</em></h1>
-    <p class="lede">Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach. Open {{ site.hours.label }}.</p>
+    <h1>Indoor pickleball in Melville, open every day</h1>
+    <p class="lede">Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach.</p>
     <div class="btn-row">
       <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
       <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
     </div>
-    <ul class="hero-facts">
-      <li>{{ site.address.street }}, {{ site.address.city }}</li>
-      <li>Free paddle &amp; ball rentals</li>
-      <li>No membership needed</li>
-    </ul>
+    <p class="hero-note">{{ site.address.street }}, {{ site.address.city }}. Paddles and balls are free to borrow, and you don't need a membership.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2>Four ways to play</h2>
-      <p class="lede">Most people start with open play or a court booking. Coaching is there when you want to get better faster.</p>
+      <h2>How to play here</h2>
     </div>
-    <div class="grid grid-4">
-      <a class="card card--link" href="{{ '/book/' | u }}">
+    <ul class="ways">
+      <li>
         <h3>Book a court</h3>
-        <p>Reserve a private court for your group through CourtReserve. Peak times are weekday evenings and weekend mornings.</p>
-        <span class="more">How booking works</span>
-      </a>
-      <a class="card card--link" href="{{ site.courtreserve_events }}" rel="noopener">
+        <p>Reserve a court for your group through CourtReserve. Weekday evenings and weekend mornings are the busiest.</p>
+        <a href="{{ '/book/' | u }}">How booking works</a>
+      </li>
+      <li>
         <h3>Open play</h3>
-        <p>Show up and get matched with other players at your level. The schedule changes week to week, so check the live calendar.</p>
-        <span class="more ext">Open play calendar</span>
-      </a>
-      <a class="card card--link" href="{{ '/lessons/' | u }}">
+        <p>Come on your own and get matched with other players. The schedule changes week to week.</p>
+        <a href="{{ site.courtreserve_events }}" rel="noopener">Open play calendar</a>
+      </li>
+      <li>
         <h3>Private lessons</h3>
-        <p>${{ lessons.packages[0].price | money }} an hour with a certified coach, or ${{ lessons.packages[1].price | money }} for a five-hour package.</p>
-        <span class="more">Meet the coaches</span>
-      </a>
-      <a class="card card--link" href="{{ '/juniors/' | u }}">
+        <p>${{ lessons.packages[0].price | money }} an hour with a certified coach, or ${{ lessons.packages[1].price | money }} for five hours.</p>
+        <a href="{{ '/lessons/' | u }}">Lessons and coaches</a>
+      </li>
+      <li>
         <h3>Juniors</h3>
-        <p>Two-hour coached sessions after school and on weekends for beginner and advanced-beginner kids.</p>
-        <span class="more">{{ juniors.season }} schedule</span>
-      </a>
-    </div>
+        <p>Two-hour coached sessions after school and on weekends for beginners and advanced beginners.</p>
+        <a href="{{ '/juniors/' | u }}">{{ juniors.season }} schedule</a>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section section--white">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">The facility</p>
-      <h2>Built for pickleball, not converted for it</h2>
+      <h2>The facility</h2>
       <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
       <ul class="list-check mt-2">
         {%- for f in site.facility %}
@@ -65,7 +59,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
         {%- endfor %}
       </ul>
     </div>
-    <div class="card card--accent">
+    <div class="card">
       <h3>Hours</h3>
       <p class="price" style="font-size:2.2rem">{{ site.hours.label }}</p>
       <p class="muted small">{{ site.hours.note }}</p>
@@ -85,8 +79,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
 <section class="section section--navy">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Seasonal courts · {{ policies.seasonal.season }}</p>
-      <h2>Play every week? Keep your court all season.</h2>
+      <h2>Seasonal courts, {{ policies.seasonal.season }}</h2>
       <p class="lede">{{ policies.seasonal.intro }}</p>
     </div>
     <div>
@@ -140,7 +133,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
       </div>
     </div>
     <div class="card">
-      <h3>First time here?</h3>
+      <h3>Your first visit</h3>
       <ol class="steps mt-1">
         <li><strong>Make a free CourtReserve account</strong>No membership fee. Wellhub members pick the Wellhub option.</li>
         <li><strong>Book a court or an open play slot</strong>Paddles and balls are free to borrow.</li>

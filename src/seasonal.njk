@@ -7,8 +7,7 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
 ---
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--ball)">{{ policies.seasonal.season }}</p>
-    <h1>Seasonal courts</h1>
+    <h1>Seasonal courts, {{ policies.seasonal.season }}</h1>
     <p class="lede">{{ policies.seasonal.intro }}</p>
     <div class="btn-row"><a class="btn btn--ball" href="#seasonal-form">Request a seasonal court</a></div>
   </div>
@@ -94,7 +93,7 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
       <p class="form-note">Subject to availability. We reply within {{ policies.seasonal.reply_time }}.</p>
     </form>
     <aside>
-      <h3>Questions?</h3>
+      <h3>Questions</h3>
       <p>Call the front desk at <a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
     </aside>
   </div>
