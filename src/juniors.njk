@@ -1,0 +1,129 @@
+---
+layout: base.njk
+permalink: "{{ 'juniors' | perma }}"
+nav: juniors
+title: Junior pickleball program
+description: Junior pickleball training in Melville, NY. Two-hour coached sessions on weekdays and weekends for beginner and advanced-beginner kids. Request a spot online.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--ball)">{{ juniors.season }} program</p>
+    <h1>Junior pickleball</h1>
+    <p class="lede">{{ juniors.intro }}</p>
+    <div class="btn-row">
+      <a class="btn btn--ball" href="#register">Request a spot</a>
+      <a class="btn btn--ghost" href="tel:{{ site.phone_programs | tel }}">Call or text {{ site.phone_programs_name }}: {{ site.phone_programs }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Weekly schedule</h2>
+      <p class="lede">{{ juniors.levels }}. Every session is two hours. Choose the times that suit you on the form.</p>
+    </div>
+    <div class="sched">
+      {%- for s in juniors.sessions %}
+      <div class="card">
+        <h3>{{ s.days }}</h3>
+        {%- for t in s.times %}
+        <p class="slot">{{ t }}</p>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="small muted mt-1">Placement and final schedule depend on availability. {{ juniors.pricing_note }}</p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head"><h2>What they work on</h2></div>
+    <div class="grid grid-2">
+      {%- for w in juniors.what_they_learn %}
+      <div class="card"><h3>{{ w.title }}</h3><p>{{ w.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Elite junior team</h2>
+      <p class="lede">{{ juniors.elite_intro }}</p>
+    </div>
+    <ul class="roster">
+      {%- for p in juniors.elite_team %}
+      <li><img src="{{ p.photo | img(600) }}" alt="{{ p.name }}" loading="lazy">{{ p.name }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--navy" id="summer">
+  <div class="wrap split">
+    <div>
+      <h2>{{ juniors.summer_camp.title }}</h2>
+      <p class="lede">{{ juniors.summer_camp.status }}</p>
+    </div>
+    <div>
+      <p class="small" style="color:#c4b8d6">Last year: {{ juniors.summer_camp.last_year }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="register">
+  <div class="wrap split split--wide-left">
+    <form class="form" name="junior-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-lipc-form>
+      <input type="hidden" name="form-name" value="junior-request">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 class="mt-0">Request a spot</h2>
+      <div class="row">
+        <div class="field"><label for="j-parent">Parent or guardian name <span class="req">*</span></label><input id="j-parent" name="parent_name" autocomplete="name" required></div>
+        <div class="field"><label for="j-phone">Phone <span class="req">*</span></label><input id="j-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="j-email">Email <span class="req">*</span></label><input id="j-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="row">
+        <div class="field"><label for="j-player">Player's name <span class="req">*</span></label><input id="j-player" name="player_name" required></div>
+        <div class="field"><label for="j-age">Player's age <span class="req">*</span></label><input id="j-age" name="player_age" type="number" min="4" max="18" inputmode="numeric" required></div>
+      </div>
+      <div class="field">
+        <label for="j-level">Experience <span class="req">*</span></label>
+        <select id="j-level" name="level" required>
+          <option value="">Choose one</option>
+          <option>Never played</option>
+          <option>Beginner</option>
+          <option>Advanced beginner</option>
+          <option>More experienced (ask about advanced training)</option>
+        </select>
+      </div>
+      <fieldset class="field" data-require-one>
+        <legend>Preferred times <span class="req">*</span> <span class="hint">Pick all that work.</span></legend>
+        <div class="choices">
+          {%- for s in juniors.sessions %}{% set si = loop.index %}
+          {%- for t in s.times %}
+          <label><input type="checkbox" id="j-t{{ si }}-{{ loop.index }}" name="times" value="{{ s.days }} {{ t }}"> {{ s.days | replace("Monday – Friday", "Weekdays") }} {{ t }}</label>
+          {%- endfor %}
+          {%- endfor %}
+        </div>
+        <p class="field-error small" style="color:var(--err)" hidden>Pick at least one time.</p>
+      </fieldset>
+      <div class="choices">
+        <label><input type="checkbox" id="j-summer" name="summer_camp" value="Yes"> Tell me about summer camp</label>
+      </div>
+      <div class="field">
+        <label for="j-notes">Anything we should know?</label>
+        <textarea id="j-notes" name="notes" style="min-height:90px"></textarea>
+      </div>
+      <div class="form-status" role="status" tabindex="-1" hidden></div>
+      <button class="btn btn--court" type="submit">Send request</button>
+      <p class="form-note">{{ site.phone_programs_name }} will contact you about placement within 1–3 business days.</p>
+    </form>
+    <aside>
+      <h3>Questions about the program?</h3>
+      <p>Call or text {{ site.phone_programs_name }} at <a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a>, or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </aside>
+  </div>
+</section>

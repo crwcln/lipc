@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} | Indoor pickleball in Melville, NY{% endif %}</title>
+<meta name="claude:search" content="Website for Long Island Pickleball Center, an eight-court indoor pickleball facility in Melville, New York. Visitors check hours and peak times, book courts through CourtReserve, request private lessons, junior training or seasonal courts, and find directions. Deep purple and lime design matching the facility with photos of the courts, coaches and junior players.">
+<meta name="description" content="{{ description }}">
+{% if not preview %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ site.hero_image | img(1200) }}">
+<meta name="theme-color" content="#23123a">
+<link rel="icon" href="{{ '/favicon.svg' | u }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | u }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": {{ site.name | json | safe }},
+  "url": {{ site.url | json | safe }},
+  "image": {{ site.hero_image | json | safe }},
+  "telephone": {{ ("+1-" + site.phone_front_desk) | json | safe }},
+  "email": {{ site.email | json | safe }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ site.address.street | json | safe }},
+    "addressLocality": {{ site.address.city | json | safe }},
+    "addressRegion": {{ site.address.state | json | safe }},
+    "postalCode": {{ site.address.zip | json | safe }},
+    "addressCountry": "US"
+  },
+  "openingHours": "Mo-Su {{ site.hours.open }}-{{ site.hours.close }}",
+  "sameAs": [{{ site.instagram | json | safe }}, {{ site.facebook | json | safe }}]
+}
+</script>
+</head>
+<body data-open="{{ site.hours.open }}" data-close="{{ site.hours.close }}" data-phone="{{ site.phone_front_desk }}" data-email="{{ site.email }}"{% if preview %} data-preview="true"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+
+{%- set today = "" | isoToday %}
+{%- for a in announcements.announcements | notExpired %}
+<div class="announce" data-start="{{ a.start }}" data-end="{{ a.end }}"{% if a.start and a.start > today %} hidden{% endif %}>
+  <div class="wrap">
+    <p>{{ a.text }}{% if a.link %} <a href="{{ a.link | u }}">{{ a.link_label or "Learn more" }}</a>{% endif %}</p>
+  </div>
+</div>
+{%- endfor %}
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | u }}" aria-label="{{ site.name }}, home">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d7ee3f"/><g fill="#23123a"><circle cx="20" cy="9.5" r="2.6"/><circle cx="11" cy="15" r="2.6"/><circle cx="29" cy="15" r="2.6"/><circle cx="20" cy="20" r="2.6"/><circle cx="11" cy="25" r="2.6"/><circle cx="29" cy="25" r="2.6"/><circle cx="20" cy="30.5" r="2.6"/></g></svg>
+      <span>Long Island Pickleball Center<small>Melville, NY</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {%- set links = [["book", "/book/", "Book a court"], ["lessons", "/lessons/", "Lessons"], ["juniors", "/juniors/", "Juniors"], ["seasonal", "/seasonal/", "Seasonal"], ["contact", "/contact/", "Visit"]] %}
+      {%- for l in links %}
+      <a href="{{ l[1] | u }}"{% if nav == l[0] %} aria-current="page"{% endif %}>{{ l[2] }}</a>
+      {%- endfor %}
+      <a href="{{ site.courtreserve_events }}" rel="noopener">Open play</a>
+      <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>{{ site.name }}</h2>
+        <p>{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}<br><span class="small">{{ site.address.note }}</span></p>
+        <p><span class="status" data-open-status>{{ site.hours.label }}</span></p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>Front desk: <a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
+          <li>{{ site.phone_programs_name }} (juniors &amp; lessons): <a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Play</h2>
+        <ul>
+          <li><a href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a></li>
+          <li><a href="{{ site.courtreserve_events }}" rel="noopener">Open play &amp; events</a></li>
+          <li><a href="{{ '/lessons/' | u }}">Private lessons</a></li>
+          <li><a href="{{ '/juniors/' | u }}">Junior program</a></li>
+          <li><a href="{{ '/seasonal/' | u }}">Seasonal courts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a href="{{ site.instagram }}" rel="noopener">Instagram</a></li>
+          <li><a href="{{ site.facebook }}" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> {{ site.name }}</span>
+      <span>Court booking by CourtReserve</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-book">
+  <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
+  <a class="btn btn--ghost" style="color:#fff" href="tel:{{ site.phone_front_desk | tel }}">Call</a>
+</div>
+
+<script src="{{ '/assets/js/site.js' | u }}"></script>
+{%- if preview %}
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+{%- endif %}
+</body>
+</html>

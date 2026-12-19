@@ -1,0 +1,9 @@
+# Announcements bar shown at the top of every page.
+# Each one shows from its start date and disappears automatically after its end date.
+# Leave the list empty to show nothing.
+announcements:
+  - text: Seasonal court requests for Fall/Winter 2026–2027 are open. Same court, same time, every week.
+    link: /seasonal/
+    link_label: Request a seasonal court
+    start: "2026-09-01"
+    end: "2027-03-31"

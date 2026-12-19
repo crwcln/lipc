@@ -1,0 +1,89 @@
+---
+layout: base.njk
+permalink: "{{ 'book' | perma }}"
+nav: book
+title: Book a court
+description: How to book an indoor pickleball court at Long Island Pickleball Center in Melville. Hours, peak times, court types and the cancellation policy.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <span class="status" data-open-status>{{ site.hours.label }}</span>
+    <h1 class="mt-1">Book a court</h1>
+    <p class="lede">All court bookings go through CourtReserve. You'll see live availability and the exact price before you pay.</p>
+    <div class="btn-row">
+      <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Open the booking portal</a>
+      <a class="btn btn--ghost" href="tel:{{ site.phone_front_desk | tel }}">Questions? {{ site.phone_front_desk }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>First booking</h2>
+      <p class="lede">You only do this once.</p>
+      <ol class="steps mt-2">
+        {%- for s in policies.booking_steps %}
+        <li><strong>{{ s.title }}</strong>{{ s.text }}</li>
+        {%- endfor %}
+      </ol>
+      <p class="mt-2"><a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Create or log in to your account</a></p>
+    </div>
+    <div id="hours">
+      <h2>Hours &amp; peak times</h2>
+      <div class="table-wrap mt-2">
+        <table>
+          <thead><tr><th>When</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>Open every day</td><td class="time">{{ site.hours.label | replace(", every day", "") }}</td></tr>
+            {%- for p in site.peak_hours %}
+            <tr><td>Peak: {{ p.days }}</td><td class="time">{{ p.time }}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted mt-1">{{ site.hours.note }}</p>
+      <div class="notice mt-2">
+        <strong>About pricing</strong>
+        Peak times cost more than off-peak, and summer and special-event rates are different from fall/winter rates. CourtReserve always shows the current price before you confirm.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The courts</h2>
+      <p class="lede">Eight pickleball courts plus a table tennis table. To keep groups together, the front desk may move your booking to another court on the day.</p>
+    </div>
+    <div class="grid grid-4">
+      {%- for c in policies.courts %}
+      <div class="card">
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.detail }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Before you come</h2>
+    </div>
+    <div class="grid grid-3">
+      {%- for r in policies.rules %}
+      <div class="card{% if loop.first %} card--accent{% endif %}">
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="notice mt-2">
+      <strong>Same time every week?</strong>
+      A seasonal booking keeps your court all season at a discounted rate. <a href="{{ '/seasonal/' | u }}">Request a seasonal court</a>.
+    </div>
+  </div>
+</section>

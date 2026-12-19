@@ -1,0 +1,46 @@
+# Junior program. Edit in Pages CMS under "Junior program".
+season: 2026–2027
+levels: Beginner to advanced beginner
+intro: Two-hour coached sessions for kids who are new to pickleball or still building consistency. Groups are set by ability.
+pricing_note: Ming will confirm pricing and placement when you request a spot.
+
+what_they_learn:
+  - title: Beginner
+    text: Grip, serving, returns, where to stand, and keeping a rally going.
+  - title: Advanced beginner
+    text: Consistency, footwork, shot control and confidence in real games.
+
+sessions:
+  - days: Monday – Friday
+    times:
+      - 4:30 PM – 6:30 PM
+  - days: Saturday
+    times:
+      - 12:00 PM – 2:00 PM
+      - 2:00 PM – 4:00 PM
+  - days: Sunday
+    times:
+      - 1:00 PM – 3:00 PM
+      - 3:00 PM – 5:00 PM
+
+elite_intro: Players from our junior program who now compete at a national level.
+elite_team:
+  - name: Francis Chi
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/d1d03cde-e9cb-4444-8244-54c7a1f3d7ed/Francis2025+%281%29.png
+  - name: Serena Chi
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/dc1c7f67-be82-4563-b307-7a732e4f4bea/Serena2025+%281%29.png
+  - name: Tyler Yang
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/cc0ed0ec-28e9-44f3-8a9e-2c441103b9e3/Tyler+%281%29.png
+  - name: Parker Yang
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/41eac868-66d4-43f7-8ee5-a47b3ac3094e/Parker.png
+  - name: Caleb Wang
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/7ebce83f-2cd8-4c71-996a-28f269a0bd09/Caleb.png
+  - name: Lucas Lau
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/dffed61c-2df4-410d-8817-1e71310d78af/Lucas+Lau+%281%29.png
+  - name: Jasmine Chadha
+    photo: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/6d1babad-8df4-4fda-bb7c-44cb27f74809/Jasmine+Chadha.png
+
+summer_camp:
+  title: Summer camp 2027
+  status: Dates not announced yet. Tick "Tell me about summer camp" on the form and we'll let you know when registration opens.
+  last_year: "2026 ran Monday–Friday, June 29 – August 28, with morning and afternoon sessions for ages 8–16 and a 4–7 PM advanced group for ages 10–18."

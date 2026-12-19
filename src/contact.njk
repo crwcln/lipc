@@ -1,0 +1,65 @@
+---
+layout: base.njk
+permalink: "{{ 'contact' | perma }}"
+nav: contact
+title: Visit & contact
+description: Directions, hours, phone numbers and answers to common questions about Long Island Pickleball Center, 260 Spagnoli Rd, Melville, NY 11747.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Visit &amp; contact</h1>
+    <p class="lede">{{ site.address.street }}, {{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}. {{ site.address.note }}</p>
+    <span class="status" data-open-status>{{ site.hours.label }}</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <ul class="contact-list">
+        <li><span class="k">Front desk &amp; reservations</span><a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
+        <li><span class="k">{{ site.phone_programs_name }}: {{ site.phone_programs_note }}</span><a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
+        <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><span class="k">Hours</span><span>{{ site.hours.label }}</span><span class="small muted">{{ site.hours.note }}</span></li>
+        <li><span class="k">Social</span><span><a href="{{ site.instagram }}" rel="noopener">Instagram {{ site.instagram_handle }}</a> · <a href="{{ site.facebook }}" rel="noopener">Facebook</a></span></li>
+      </ul>
+      <p class="mt-2"><a class="btn btn--court" href="https://www.google.com/maps/dir/?api=1&destination={{ (site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}" rel="noopener">Get directions</a></p>
+    </div>
+    <div>
+      {%- if not preview %}
+      <iframe class="map" title="Map showing {{ site.name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q={{ (site.name + ', ' + site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}&output=embed"></iframe>
+      {%- else %}
+      <div class="map card" style="display:grid;place-items:center;text-align:center"><p>Map appears here on the live site.<br><span class="small muted">{{ site.address.street }}, {{ site.address.city }}</span></p></div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap split">
+    <div class="faq">
+      <h2>Common questions</h2>
+      {%- for f in faq.questions %}
+      <details{% if loop.first %} open{% endif %}>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+    <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-lipc-form>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2 class="mt-0">Send us a message</h2>
+      <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="row">
+        <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" required></textarea></div>
+      <div class="form-status" role="status" tabindex="-1" hidden></div>
+      <button class="btn btn--court" type="submit">Send message</button>
+      <p class="form-note">For anything urgent, call the front desk.</p>
+    </form>
+  </div>
+</section>

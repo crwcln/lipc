@@ -1,0 +1,203 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Log in at https://app.pagescms.org with GitHub and open this repository.
+# Every field below maps 1:1 to a key in src/_data/*.yml.
+
+media:
+  input: src/assets/img
+  output: /assets/img
+
+content:
+  - name: announcements
+    label: Announcements
+    type: file
+    path: src/_data/announcements.yml
+    format: yaml
+    fields:
+      - name: announcements
+        label: Announcements
+        description: Shown in a yellow bar at the top of every page, from the start date until the end date. Expired ones disappear by themselves.
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Message, type: text, required: true }
+          - { name: link, label: Link (optional), type: string, description: "A page on this site like /seasonal/ or a full https:// link" }
+          - { name: link_label, label: Link text, type: string }
+          - { name: start, label: Show from, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: end, label: Hide after, type: date, required: true, options: { format: yyyy-MM-dd } }
+
+  - name: site
+    label: Hours & contact
+    type: file
+    path: src/_data/site.yml
+    format: yaml
+    fields:
+      - { name: name, label: Business name, type: string, required: true }
+      - { name: short_name, label: Short name, type: string }
+      - { name: url, label: Website address, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: street, label: Street, type: string }
+          - { name: city, label: City, type: string }
+          - { name: state, label: State, type: string }
+          - { name: zip, label: ZIP, type: string }
+          - { name: note, label: Directions note, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: phone_front_desk, label: Front desk phone, type: string }
+      - { name: phone_programs, label: Programs phone, type: string }
+      - { name: phone_programs_name, label: Programs contact name, type: string }
+      - { name: phone_programs_note, label: Programs phone note, type: string }
+      - name: hours
+        label: Opening hours
+        type: object
+        fields:
+          - { name: open, label: Opens (24h, e.g. 07:00), type: string }
+          - { name: close, label: Closes (24h, use 24:00 for midnight), type: string }
+          - { name: label, label: Hours as shown on the site, type: string }
+          - { name: note, label: Hours note, type: text }
+      - name: peak_hours
+        label: Peak hours
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: time, label: Time, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: instagram_handle, label: Instagram handle, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: courtreserve_book, label: CourtReserve booking link, type: string }
+      - { name: courtreserve_events, label: CourtReserve events link, type: string }
+      - { name: hero_image, label: Homepage photo, type: image }
+      - { name: hero_image_alt, label: Homepage photo description, type: string }
+      - { name: facility, label: Facility features, type: string, list: true }
+
+  - name: lessons
+    label: Lesson prices
+    type: file
+    path: src/_data/lessons.yml
+    format: yaml
+    fields:
+      - { name: intro, label: Intro, type: text }
+      - name: packages
+        label: Packages
+        description: The first two packages also appear on the homepage.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: price, label: Price ($), type: number, required: true }
+          - { name: unit, label: Price unit, type: string, description: "e.g. per hour" }
+          - { name: description, label: Description, type: text }
+          - { name: highlight, label: Highlight this package, type: boolean }
+          - { name: badge, label: Badge text (optional), type: string }
+
+  - name: coaches
+    label: Coaches
+    type: file
+    path: src/_data/coaches.yml
+    format: yaml
+    fields:
+      - name: coaches
+        label: Coaches
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: credentials, label: Certifications, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: photo_focus, label: Photo crop, type: string, description: "Which part of the photo stays visible, e.g. center top or center 30%" }
+          - { name: bio, label: Bio, type: text }
+          - { name: focus, label: Good for, type: string }
+
+  - name: juniors
+    label: Junior program
+    type: file
+    path: src/_data/juniors.yml
+    format: yaml
+    fields:
+      - { name: season, label: Season, type: string }
+      - { name: levels, label: Levels, type: string }
+      - { name: intro, label: Intro, type: text }
+      - { name: pricing_note, label: Pricing note, type: text }
+      - name: what_they_learn
+        label: What they work on
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: sessions
+        label: Weekly sessions
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: times, label: Times, type: string, list: true }
+      - { name: elite_intro, label: Elite team intro, type: text }
+      - name: elite_team
+        label: Elite junior team
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: photo, label: Photo, type: image }
+      - name: summer_camp
+        label: Summer camp
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: status, label: Status, type: text }
+          - { name: last_year, label: Last year note, type: text }
+
+  - name: policies
+    label: Booking & courts
+    type: file
+    path: src/_data/policies.yml
+    format: yaml
+    fields:
+      - name: booking_steps
+        label: First booking steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: courts
+        label: Courts
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: detail, label: Detail, type: string }
+      - name: rules
+        label: Before you come
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: seasonal
+        label: Seasonal courts
+        type: object
+        fields:
+          - { name: season, label: Season, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: benefits, label: Benefits, type: string, list: true }
+          - { name: reply_time, label: Reply time, type: string }
+          - { name: requirement, label: Requirement, type: text }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/_data/faq.yml
+    format: yaml
+    fields:
+      - name: questions
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string, required: true }
+          - { name: a, label: Answer, type: text, required: true }

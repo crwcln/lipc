@@ -1,0 +1,53 @@
+# Hours, contact details and links. Edit in Pages CMS under "Hours & contact".
+name: Long Island Pickleball Center
+short_name: LIPC
+url: https://www.longislandpickleballcenter.com
+tagline: Eight indoor pickleball courts in Melville, open every day.
+
+address:
+  street: 260 Spagnoli Rd
+  city: Melville
+  state: NY
+  zip: "11747"
+  note: Use the right-hand building. Free parking on site.
+
+email: 2024lipc@gmail.com
+
+# TODO(owner): confirm the front-desk number. The old site listed 914-266-0377
+# as both "General" and "Front Desk", and 516-916-3965 as "Front Desk" too.
+phone_front_desk: 914-266-0377
+phone_programs: 516-388-7821
+phone_programs_name: Ming
+phone_programs_note: Junior program and private lessons. Call or text.
+
+hours:
+  open: "07:00"
+  close: "24:00"
+  label: 7 AM – midnight, every day
+  note: Opening and closing can shift with the first and last court booking of the day.
+
+peak_hours:
+  - days: Monday – Friday
+    time: 5 PM – 9 PM
+  - days: Saturday – Sunday
+    time: 8 AM – 12 PM
+
+instagram: https://www.instagram.com/long_island_pickleball_center/
+instagram_handle: "@long_island_pickleball_center"
+facebook: https://www.facebook.com/people/Long-Island-Pickleball-Center-LIPC/61573209382518/
+
+courtreserve_book: https://app.courtreserve.com/Online/Portal/Index/13860
+courtreserve_events: https://app.courtreserve.com/Online/Events/List/13860
+
+hero_image: https://images.squarespace-cdn.com/content/v1/66ba526ffaf57461b9c83ab8/d59c68c4-fcc8-476d-ac2a-9c5a33d00b8c/IMG_7822.jpeg
+hero_image_alt: The indoor courts at Long Island Pickleball Center, with blue playing surfaces and high ceilings.
+
+facility:
+  - 8 dedicated pickleball courts (five are extra wide)
+  - High ceilings
+  - Air conditioning in summer, heat in winter
+  - Free paddle and ball rentals
+  - Gym / sand room
+  - Shower room
+  - Table tennis table
+  - Plenty of free parking

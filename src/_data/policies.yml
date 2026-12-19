@@ -1,0 +1,40 @@
+# Booking details. Edit in Pages CMS under "Booking & courts".
+booking_steps:
+  - title: Create a free CourtReserve account
+    text: Use the LIPC portal. It takes a minute.
+  - title: Choose your account type
+    text: Pick "Free Membership", or "Wellhub Members Only" if you're on Wellhub. Accounts inactive for 60 days are suspended.
+  - title: Pick a court, day and time
+    text: You'll see the live rate before you pay.
+
+courts:
+  - name: Courts 1–5
+    detail: Extra wide, with more room around the court.
+  - name: Courts 6 and 8
+    detail: Standard, with 4 ft of space at the sides.
+  - name: Court 7A
+    detail: Standard court.
+  - name: Table tennis
+    detail: One table, bookable like a court.
+
+rules:
+  - title: Cancel 24 hours ahead
+    text: Cancellations within 24 hours are charged 100% of the reservation fee.
+  - title: Arrive 5–10 minutes early
+    text: So you get your full court time. Check in at the front desk.
+  - title: Waiver once a year
+    text: Fill it out at check-in on your first visit each year.
+  - title: Free paddles and balls
+    text: First come, first served. A lost or unreturned paddle is charged $100.
+  - title: Your court number may change
+    text: To keep larger groups together, we sometimes move a booking to another court. The front desk will tell you where you're playing.
+
+seasonal:
+  season: Fall / Winter 2026–2027
+  intro: Playing every week? Request a recurring court and keep the same day and time all season, at a discounted seasonal rate, without rebooking each week.
+  benefits:
+    - Same court, day and time every week
+    - Discounted seasonal rate
+    - Priority scheduling
+  reply_time: 1–3 business days
+  requirement: The group leader needs a CourtReserve account, because seasonal bookings are managed there.

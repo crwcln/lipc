@@ -1,0 +1,14 @@
+# Private lesson prices. Edit in Pages CMS under "Lesson prices".
+intro: One-on-one coaching for every level, from your first lesson to tournament prep. Scheduling depends on coach and court availability.
+packages:
+  - name: Single lesson
+    price: 120
+    unit: per hour
+    description: One focused hour on whatever part of your game you want to fix.
+    highlight: false
+  - name: 5-hour package
+    price: 500
+    unit: for 5 hours
+    description: Five private hours to use over time. Works out to $100 an hour.
+    highlight: true
+    badge: Saves $100

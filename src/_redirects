@@ -1,0 +1,13 @@
+# Old Squarespace URLs -> new pages (keeps Google results and bookmarks working)
+/new-page-1                          /book/#hours   301
+/operation-hours                     /book/         301
+/reservation-page                    /book/         301
+/private-lessons                     /lessons/      301
+/training                            /lessons/      301
+/training-program                    /lessons/      301
+/jr-training-form                    /juniors/      301
+/summercap                           /juniors/#summer 301
+/seasonal-reservation-request-form   /seasonal/     301
+/events-1                            https://app.courtreserve.com/Online/Events/List/13860 301
+/join-our-events-now                 https://app.courtreserve.com/Online/Events/List/13860 301
+/cart                                /              301
