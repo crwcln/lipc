@@ -9,13 +9,11 @@ booking_steps:
 
 courts:
   - name: Courts 1–5
-    detail: Extra wide, with more room around the court
-  - name: Courts 6 and 8
-    detail: Standard, with 4 ft of space at the sides
-  - name: Court 7A
-    detail: Standard court
+    detail: Up to 9 ft of space at the sides, so there's room to chase a wide ball
+  - name: Courts 6, 7A and 8
+    detail: Regulation size, with about 4 ft of space at the sides
   - name: Table tennis
-    detail: One table, bookable like a court
+    detail: One table in the lounge, bookable like a court
 
 rules:
   - title: Cancel 24 hours ahead
