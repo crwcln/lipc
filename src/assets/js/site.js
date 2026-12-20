@@ -91,15 +91,12 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* Scroll reveal ---------------------------------------------------- *
+  /* Reveal ---------------------------------------------------- *
    * Content stays visible unless this runs successfully. */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduce) {
-    var targets = document.querySelectorAll(
-      "main .section-head, main .ways li, main .hours-band, main .wide-photo, " +
-      "main .court-plan, main .coach-big li, main .visit li, main .card, main .person, main .roster li, " +
-      "main .steps li, main .faq details, main .form, main .list-check, main .contact-list, main .findus-address, main .notice"
-    );
+    // Only the two moments that show something: the hours line and the court diagram.
+    var targets = document.querySelectorAll("main .hours-band, main .court-plan");
     var counts = new Map();
     targets.forEach(function (el) {
       var n = counts.get(el.parentNode) || 0;

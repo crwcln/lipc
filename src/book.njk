@@ -64,14 +64,14 @@ description: How to book an indoor pickleball court at Long Island Pickleball Ce
     <div class="section-head">
       <h2>Before you come</h2>
     </div>
-    <div class="grid grid-3">
+    <ul class="rules">
       {%- for r in policies.rules %}
-      <div class="card">
+      <li>
         <h3>{{ r.title }}</h3>
         <p>{{ r.text }}</p>
-      </div>
+      </li>
       {%- endfor %}
-    </div>
+    </ul>
     <div class="notice mt-2">
       <strong>Playing at the same time every week</strong>
       A seasonal booking keeps your court all season at a discounted rate. <a href="{{ '/seasonal/' | u }}">Request a seasonal court</a>.

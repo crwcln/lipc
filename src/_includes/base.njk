@@ -17,21 +17,6 @@
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | u }}">
 <link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | u }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | u }}">
-<script>
-/* Loading screen: first page of a visit only, at most ~1.2s, skipped for reduced motion.
-   CSS also hides it on its own after 2.5s, so it can never cover the page. */
-(function () {
-  var d = document.documentElement, show = true;
-  try { if (sessionStorage.getItem("lipc-seen")) show = false; else sessionStorage.setItem("lipc-seen", "1"); } catch (e) {}
-  if (!show || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  d.classList.add("is-loading");
-  var t0 = Date.now(), done = function () {
-    setTimeout(function () { d.classList.add("is-loaded"); }, Math.max(0, 700 - (Date.now() - t0)));
-  };
-  addEventListener("load", done);
-  setTimeout(done, 1200);
-})();
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,10 +40,6 @@
 </script>
 </head>
 <body data-open="{{ site.hours.open }}" data-close="{{ site.hours.close }}" data-phone="{{ site.phone_front_desk }}" data-email="{{ site.email }}"{% if preview %} data-preview="true"{% endif %}>
-<div class="loader" aria-hidden="true">
-  <img src="{{ site.logo | img }}" alt="" width="72" height="125">
-  <span class="loader__bar"></span>
-</div>
 <a class="skip" href="#main">Skip to content</a>
 
 {%- set today = "" | isoToday %}
