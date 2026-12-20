@@ -14,3 +14,6 @@ _site/
 .claude/skills/design-system/
 .claude/skills/slides/
 .claude/skills/ui-styling/
+
+# Anthropic frontend-design skill (from github.com/anthropics/skills, skills/frontend-design)
+.claude/skills/frontend-design/
