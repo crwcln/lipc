@@ -6,19 +6,17 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
 ---
 <section class="opening">
   <div class="opening__photo">
-    <img src="{{ site.hero_image | img(2000) }}" alt="{{ site.hero_image_alt }}" fetchpriority="high">
+    <img src="{{ site.hero_image | img(2400) }}" alt="{{ site.hero_image_alt }}" fetchpriority="high">
   </div>
-  <div class="wrap opening__text">
-    <h1>Indoor pickleball in Melville, open every day</h1>
-    <div class="opening__side">
+  <div class="wrap opening__frame">
+    <div class="opening__sign">
+      <h1>Indoor pickleball in Melville, open every day</h1>
       <p>Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach.</p>
-      <div>
       <div class="btn-row">
-        <a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
+        <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
         <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
       </div>
-      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span><br>Paddles and balls are free to borrow, and you don't need a membership.</p>
-      </div>
+      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span> · Free paddles and balls · No membership needed</p>
     </div>
   </div>
 </section>
@@ -53,27 +51,30 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
   </div>
 </section>
 
-<section class="section">
+<section class="section section--court">
   <div class="wrap hours-band">
     {%- set hp = site.hours.label.split(", ") %}
     <h2 class="hours-big">{{ hp[0] | escape | replace(" AM", "&nbsp;AM") | replace(" PM", "&nbsp;PM") | replace(" – ", "&nbsp;– ") | safe }}{% if hp[1] %}<span>{{ hp[1] }}</span>{% endif %}</h2>
     <div class="hours-band__notes">
       <p>{{ site.hours.note }}</p>
       <p>You'll see the exact court price in CourtReserve before you pay.</p>
-      <p><a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Check open courts</a></p>
+      <p><a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Check open courts</a></p>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap room">
-    <figure>
-      <img src="{{ site.hero_image | img(1500) }}" alt="" loading="lazy">
+  <div class="wrap">
+    <figure class="wide-photo">
+      <img src="{{ site.hero_image | img(2000) }}" alt="" loading="lazy">
     </figure>
-    <div>
-      <h2>The facility</h2>
-      <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
-      <ul class="list-check mt-2">
+    <div class="room">
+      <div>
+        <h2>The facility</h2>
+        <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
+        {% include "court-plan.njk" %}
+      </div>
+      <ul class="list-check">
         {%- for f in site.facility %}
         <li>{{ f }}</li>
         {%- endfor %}
@@ -104,27 +105,27 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Coaches</h2>
-      <p class="lede">Certified coaches for adults and juniors, from first lessons to tournament prep.</p>
+    <div class="section-head section-head--row">
+      <div>
+        <h2>Coaches</h2>
+        <p class="lede">Certified coaches for adults and juniors, from first lessons to tournament prep.</p>
+      </div>
+      <a class="btn btn--court" href="{{ '/lessons/' | u }}">Book a lesson</a>
     </div>
-    <ul class="coach-roll">
+    <ul class="coach-big">
       {%- for c in coaches.coaches %}
       <li>
-        <img src="{{ c.photo | img(400) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}">
-        <div>
-          <h3>{{ c.name }}</h3>
-          <p class="creds">{{ c.credentials }}</p>
-          <p>{{ c.focus }}</p>
-        </div>
+        <div class="coach-big__img"><img src="{{ c.photo | img(900) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}"></div>
+        <h3>{{ c.name }}</h3>
+        <p class="creds">{{ c.credentials }}</p>
+        <p>{{ c.focus }}</p>
       </li>
       {%- endfor %}
     </ul>
-    <p class="mt-2"><a class="btn btn--court" href="{{ '/lessons/' | u }}">Book a lesson</a></p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tint">
   <div class="wrap">
     <div class="section-head">
       <h2>Your first visit</h2>

@@ -91,6 +91,50 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* Scroll reveal ---------------------------------------------------- *
+   * Content stays visible unless this runs successfully. */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduce) {
+    var targets = document.querySelectorAll(
+      "main .section-head, main .ways li, main .hours-band, main .wide-photo, " +
+      "main .court-plan, main .coach-big li, main .visit li, main .card, main .person, main .roster li, " +
+      "main .steps li, main .faq details, main .form, main .list-check, main .contact-list, main .findus-address, main .notice"
+    );
+    var counts = new Map();
+    targets.forEach(function (el) {
+      var n = counts.get(el.parentNode) || 0;
+      counts.set(el.parentNode, n + 1);
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--d", Math.min(n, 6) * 80 + "ms");
+    });
+    var ioAlive = false;
+    var io = new IntersectionObserver(function (entries) {
+      ioAlive = true;
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    document.documentElement.classList.add("anim");
+    targets.forEach(function (el) { io.observe(el); });
+    var revealAll = function () { targets.forEach(function (el) { el.classList.add("in"); }); };
+    // Anything already scrolled past must be visible, even after a fast jump.
+    var pending = false;
+    var revealPassed = function () {
+      pending = false;
+      targets.forEach(function (el) {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.classList.add("in"); io.unobserve(el); }
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (!pending) { pending = true; requestAnimationFrame(revealPassed); }
+    }, { passive: true });
+    window.addEventListener("beforeprint", revealAll);
+    window.addEventListener("hashchange", revealAll);
+    if (location.hash) revealAll();
+    // Safety net: if the observer never reports at all, show everything.
+    setTimeout(function () { if (!ioAlive) revealAll(); }, 3000);
+  }
+
   /* Forms (Netlify Forms) -------------------------------------------- */
   function validate(form) {
     var firstBad = null;
