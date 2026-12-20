@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D</title>
+<style>
+@font-face { font-family: "Fr"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fr"; src: url("fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+html { background: #e9edf4; }
+body { margin: 0; color: #36195a; font-family: "Fr", Georgia, serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 100, "WONK" 0; }
+main { padding: clamp(24px, 4vw, 64px); max-width: 1400px; margin: 0 auto; }
+p { margin: 0; }
+/* serve lands on one side, the return on the other; after both bounces the rally plays down the middle */
+.bounce { font-weight: 600; font-size: clamp(44px, 7.6vw, 124px); line-height: .95; letter-spacing: -.015em; }
+.b1 { max-width: 9ch; }
+.b2 { margin: clamp(20px, 3vw, 44px) 0 0 auto; max-width: 9ch; text-align: right; font-style: italic; font-weight: 500; color: #23664a; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.rally { max-width: 36rem; margin: clamp(72px, 10vw, 150px) auto 0; font-size: 21px; line-height: 1.5; font-weight: 380; font-variation-settings: "SOFT" 50, "WONK" 0; }
+.rally p + p { margin-top: 1.2em; }
+.tasks { font-style: italic; color: #23664a; font-weight: 450; font-size: 26px; line-height: 1.35; }
+.name { font-weight: 640; font-size: 15px; letter-spacing: .02em; }
+.fine { font-size: 17px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="bounce b1">Book an indoor pickleball court</p>
+  <p class="bounce b2">in Melville</p>
+  <div class="rally">
+    <p class="name">Long Island Pickleball Center</p>
+    <p>Eight courts, open 7 AM to midnight every day. Book online in about a minute. No membership needed, and paddles and balls are free to borrow.</p>
+    <p class="tasks">Book a court<br>Play with others<br>Take a lesson<br>Sign up a junior<br>Keep the same court every week</p>
+    <p class="fine">Courts 1 to 5 are extra wide. Courts 6, 7A and 8 are standard.</p>
+    <p class="fine">260 Spagnoli Rd, Melville, NY 11747<br>Use the right-hand building. Free parking on site.<br>Front desk 914-266-0377</p>
+  </div>
+</main>
+</body>
+</html>

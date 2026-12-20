@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B</title>
+<style>
+@font-face { font-family: "SG"; src: url("fonts/spacegrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+html { background: #2a4878; }
+body { margin: 0; color: #f2f5fb; font-family: "SG", system-ui, sans-serif; font-weight: 400; font-size: 18px; line-height: 1.45; }
+/* 44 ft court: two 15 ft back zones, a 14 ft kitchen band in the middle that only the name may enter */
+main { min-height: 100svh; display: grid; grid-template-rows: 15fr 7fr 7fr 15fr; padding: 0 clamp(20px, 6vw, 96px); box-sizing: border-box; }
+.side { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 6vw; align-content: start; padding-top: clamp(28px, 5vh, 56px); }
+.side--far { align-content: end; padding: 0 0 clamp(28px, 5vh, 56px); }
+p { margin: 0; }
+h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 6.2vw, 92px); line-height: .98; letter-spacing: -.025em; max-width: 13ch; }
+.lead { max-width: 34ch; font-weight: 400; }
+.k { color: #a8cfe9; font-weight: 500; font-size: clamp(15px, 1.15vw, 17px); letter-spacing: .01em; }
+.kitchen-top { align-self: end; padding-bottom: 6px; }
+.kitchen-bottom { align-self: start; padding-top: 6px; text-align: right; }
+.net { color: #a8cfe9; }
+.tasks { display: grid; gap: 4px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.01em; }
+.facts { display: grid; gap: 14px; align-content: end; max-width: 36ch; }
+@media (max-width: 760px) {
+  main { grid-template-rows: auto auto auto auto; }
+  .side { grid-template-columns: 1fr; }
+  .side--far { padding-top: 0; }
+  .kitchen-top { padding: 12vh 0 0; }
+  .kitchen-bottom { padding: 6px 0 12vh; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="side">
+    <h1>Book an indoor pickleball court in Melville</h1>
+    <p class="lead">Eight courts, open 7 AM to midnight every day. Book online in about a minute. No membership needed, and paddles and balls are free to borrow.</p>
+  </section>
+  <p class="k kitchen-top">Courts 1 to 5 are extra wide. Courts 6, 7A and 8 are standard.</p>
+  <p class="k kitchen-bottom net">Long Island Pickleball Center</p>
+  <section class="side side--far">
+    <div class="tasks"><p>Book a court</p><p>Play with others</p><p>Take a lesson</p><p>Sign up a junior</p><p>Keep the same court every week</p></div>
+    <div class="facts"><p>260 Spagnoli Rd, Melville, NY 11747</p><p>Use the right-hand building. Free parking on site.</p><p>Front desk 914-266-0377</p></div>
+  </section>
+</main>
+</body>
+</html>

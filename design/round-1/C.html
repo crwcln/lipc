@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C</title>
+<style>
+@font-face { font-family: "BS"; src: url("fonts/bigshoulders.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+html { background: #d9ec4a; }
+body { margin: 0; color: #231a30; font-family: "BS", sans-serif; font-optical-sizing: auto; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 24px 120px; }
+p { margin: 0; }
+.name { color: #4d5a0c; font-size: 17px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-variation-settings: "opsz" 10; }
+/* the paddle stack: everything waits in line, the next one up is played large */
+.up { margin: 40px 0 0; font-size: clamp(64px, 13vw, 150px); font-weight: 850; line-height: .86; letter-spacing: -.01em; text-transform: uppercase; font-variation-settings: "opsz" 72; }
+.stack { margin-top: 18px; color: #5a2d8c; text-transform: uppercase; font-weight: 700; font-variation-settings: "opsz" 40; line-height: .95; }
+.stack p:nth-child(1) { font-size: clamp(40px, 7.2vw, 84px); }
+.stack p:nth-child(2) { font-size: clamp(34px, 6vw, 70px); }
+.stack p:nth-child(3) { font-size: clamp(29px, 5vw, 58px); }
+.stack p:nth-child(4) { font-size: clamp(25px, 4.1vw, 48px); }
+.head { margin-top: 72px; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.05; font-variation-settings: "opsz" 24; max-width: 18ch; }
+.body { margin-top: 16px; font-size: 19px; font-weight: 450; line-height: 1.45; max-width: 40ch; font-variation-settings: "opsz" 12; }
+.small { margin-top: 56px; display: grid; gap: 6px; color: #4d5a0c; font-size: 17px; font-weight: 550; line-height: 1.35; font-variation-settings: "opsz" 10; }
+.small p:first-child { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">Long Island Pickleball Center</p>
+  <p class="up">Book a court</p>
+  <div class="stack"><p>Play with others</p><p>Take a lesson</p><p>Sign up a junior</p><p>Keep the same court every week</p></div>
+  <p class="head">Book an indoor pickleball court in Melville</p>
+  <p class="body">Eight courts, open 7 AM to midnight every day. Book online in about a minute. No membership needed, and paddles and balls are free to borrow.</p>
+  <div class="small"><p>Courts 1 to 5 are extra wide. Courts 6, 7A and 8 are standard.</p><p>260 Spagnoli Rd, Melville, NY 11747</p><p>Use the right-hand building. Free parking on site.</p><p>Front desk 914-266-0377</p></div>
+</main>
+</body>
+</html>

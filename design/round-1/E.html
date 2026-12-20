@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E</title>
+<style>
+@font-face { font-family: "Rec"; src: url("fonts/recursive.woff2") format("woff2"); font-weight: 300 1000; font-display: swap; }
+html { background: #171c3f; }
+body { margin: 0; color: #f4ecdd; font-family: "Rec", system-ui, sans-serif; font-variation-settings: "MONO" 0, "CASL" 0; }
+main { display: grid; grid-template-columns: 7.5rem minmax(0, 40rem); column-gap: clamp(20px, 4vw, 56px); padding: clamp(28px, 6vw, 88px) clamp(20px, 6vw, 88px) 120px; }
+p { margin: 0; }
+/* the page is read as the day: 7 AM at the top, midnight at the bottom; weight builds as the hours pass */
+.t { grid-column: 1; color: #ffd34d; font-variation-settings: "MONO" 1, "CASL" 0; font-size: clamp(17px, 1.6vw, 22px); font-weight: 720; padding-top: .35em; }
+.c { grid-column: 2; }
+.row { display: contents; }
+.row + .row .c, .row + .row .t { margin-top: 44px; }
+.name { font-size: 16px; font-weight: 340; color: #b8c2ea; letter-spacing: .01em; }
+h1 { margin: 0; font-size: clamp(36px, 5.4vw, 70px); line-height: 1.02; font-weight: 420; letter-spacing: -.02em; }
+.body { color: #b8c2ea; font-size: 19px; line-height: 1.55; font-weight: 400; max-width: 34ch; }
+.task { color: #8fd8c6; font-size: clamp(24px, 3vw, 36px); line-height: 1.15; letter-spacing: -.01em; }
+.w1 { font-weight: 480; } .w2 { font-weight: 580; } .w3 { font-weight: 680; } .w4 { font-weight: 800; } .w5 { font-weight: 930; font-variation-settings: "MONO" 0, "CASL" 1; }
+.fine { color: #b8c2ea; font-size: 16px; line-height: 1.55; font-weight: 560; }
+.last { font-weight: 1000; font-size: clamp(28px, 3.6vw, 44px); color: #f4ecdd; }
+@media (max-width: 640px) { main { grid-template-columns: 4.2rem minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="row"><p class="t">7 AM</p><div class="c"><p class="name">Long Island Pickleball Center</p></div></div>
+  <div class="row"><p class="t"></p><div class="c"><h1>Book an indoor pickleball court in Melville</h1></div></div>
+  <div class="row"><p class="t"></p><div class="c"><p class="body">Eight courts, open 7 AM to midnight every day. Book online in about a minute. No membership needed, and paddles and balls are free to borrow.</p></div></div>
+  <div class="row"><p class="t"></p><div class="c"><p class="task w1">Book a court</p><p class="task w2">Play with others</p><p class="task w3">Take a lesson</p><p class="task w4">Sign up a junior</p><p class="task w5">Keep the same court every week</p></div></div>
+  <div class="row"><p class="t"></p><div class="c"><p class="fine">Courts 1 to 5 are extra wide. Courts 6, 7A and 8 are standard.</p></div></div>
+  <div class="row"><p class="t"></p><div class="c"><p class="fine">260 Spagnoli Rd, Melville, NY 11747<br>Use the right-hand building. Free parking on site.</p></div></div>
+  <div class="row"><p class="t">midnight</p><div class="c"><p class="last">Front desk 914-266-0377</p></div></div>
+</main>
+</body>
+</html>
