@@ -2,3 +2,6 @@ node_modules/
 _site/
 .DS_Store
 .claude/skills/impeccable/scripts/bin/
+# Taste skill: 122 MB design skill stays local (restore with: npx skills install), plus its build-check workspace
+.claude/skills/design-taste-frontend/
+.taste-skill/
