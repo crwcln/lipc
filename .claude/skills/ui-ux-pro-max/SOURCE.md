@@ -1,0 +1,5 @@
+# Source
+
+These skills (ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling)
+were installed with `ui-ux-pro-max-cli` 2.15.0 (`uipro init --ai claude`) from
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill. The package is MIT licensed.
