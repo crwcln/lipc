@@ -2,7 +2,7 @@
 layout: base.njk
 permalink: "{{ 'index' | perma }}"
 nav: home
-description: Long Island Pickleball Center has eight indoor pickleball courts in Melville, NY, open 7 AM to midnight every day. Book a court, join open play, take a lesson or sign up for junior training.
+description: Book an indoor pickleball court in Melville, NY. Eight courts, open 7 AM to midnight every day, no membership needed. Open play, private lessons and junior training too.
 ---
 <section class="opening">
   <div class="opening__photo">
@@ -10,13 +10,13 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
   </div>
   <div class="wrap opening__frame">
     <div class="opening__sign">
-      <h1>Indoor pickleball in Melville, open every day</h1>
-      <p>Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach.</p>
+      <h1>Book an indoor pickleball court in Melville</h1>
+      <p>Eight courts, open 7 AM to midnight every day. Book online in about a minute. No membership needed, and paddles and balls are free to borrow.</p>
       <div class="btn-row">
         <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
         <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
       </div>
-      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span> · Free paddles and balls · No membership needed</p>
+      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span> · {{ site.address.street }}, {{ site.address.city }}</p>
     </div>
   </div>
 </section>
@@ -24,78 +24,100 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2>How to play here</h2>
+      <h2>What do you want to do?</h2>
     </div>
-    <ul class="ways">
+    <ul class="tasks">
       <li>
-        <h3>Book a court</h3>
-        <p>Reserve a court for your group through CourtReserve.</p>
-        <a href="{{ '/book/' | u }}">How booking works</a>
+        <a class="task" href="{{ site.courtreserve_book }}" rel="noopener">
+          <h3>Book a court</h3>
+          <p>Pick a court, day and time on CourtReserve. You see the price before you pay.</p>
+          <span class="task__go">Book a court</span>
+        </a>
       </li>
       <li>
-        <h3>Open play</h3>
-        <p>Come on your own and get matched with other players. The schedule changes week to week.</p>
-        <a href="{{ site.courtreserve_events }}" rel="noopener">Open play calendar</a>
+        <a class="task" href="{{ site.courtreserve_events }}" rel="noopener">
+          <h3>Play with others</h3>
+          <p>Come on your own for open play and get matched with other players. Times change week to week.</p>
+          <span class="task__go">Open play times</span>
+        </a>
       </li>
       <li>
-        <h3>Private lessons</h3>
-        <p>${{ lessons.packages[0].price | money }} an hour with a certified coach, or ${{ lessons.packages[1].price | money }} for five hours.</p>
-        <a href="{{ '/lessons/' | u }}">Lessons and coaches</a>
+        <a class="task" href="{{ '/lessons/' | u }}#request">
+          <h3>Take a lesson</h3>
+          <p>${{ lessons.packages[0].price | money }} an hour with a certified coach, or ${{ lessons.packages[1].price | money }} for five hours.</p>
+          <span class="task__go">Request a lesson</span>
+        </a>
       </li>
       <li>
-        <h3>Juniors</h3>
-        <p>Two-hour coached sessions after school and on weekends for beginners and advanced beginners.</p>
-        <a href="{{ '/juniors/' | u }}">{{ juniors.season }} schedule</a>
+        <a class="task" href="{{ '/juniors/' | u }}#register">
+          <h3>Sign up a junior</h3>
+          <p>Two-hour coached sessions after school and on weekends, {{ juniors.season }} season.</p>
+          <span class="task__go">Request a spot</span>
+        </a>
+      </li>
+      <li>
+        <a class="task" href="{{ '/seasonal/' | u }}#seasonal-form">
+          <h3>Keep the same court every week</h3>
+          <p>Seasonal booking for {{ policies.seasonal.season }}. We reply within {{ policies.seasonal.reply_time }}.</p>
+          <span class="task__go">Request a seasonal court</span>
+        </a>
       </li>
     </ul>
   </div>
 </section>
 
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head section-head--row">
+      <div>
+        <h2>New here? Booking takes three steps</h2>
+      </div>
+      <a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Create your free account</a>
+    </div>
+    <ol class="visit">
+      <li><h3>Make a free CourtReserve account</h3><p>No membership fee. Wellhub members pick the Wellhub option.</p></li>
+      <li><h3>Book a court or an open play slot</h3><p>Paddles and balls are free to borrow.</p></li>
+      <li><h3>Arrive 5–10 minutes early</h3><p>Sign the yearly waiver at the front desk and you're set.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="section section--court">
-  <div class="wrap hours-band">
-    {%- set hp = site.hours.label.split(", ") %}
-    <h2 class="hours-big">{{ hp[0] | escape | replace(" AM", "&nbsp;AM") | replace(" PM", "&nbsp;PM") | replace(" – ", "&nbsp;– ") | safe }}{% if hp[1] %}<span>{{ hp[1] }}</span>{% endif %}</h2>
-    <div class="hours-band__notes">
-      <p>{{ site.hours.note }}</p>
-      <p>You'll see the exact court price in CourtReserve before you pay.</p>
+  <div class="wrap when-where">
+    <div class="hours-band">
+      {%- set hp = site.hours.label.split(", ") %}
+      <h2 class="hours-big">{{ hp[0] | escape | replace(" AM", "&nbsp;AM") | replace(" PM", "&nbsp;PM") | replace(" – ", "&nbsp;– ") | safe }}{% if hp[1] %}<span>{{ hp[1] }}</span>{% endif %}</h2>
+      <div class="hours-band__notes">
+        <p>{{ site.hours.note }}</p>
+      </div>
+    </div>
+    <div class="where">
+      <p class="findus-address">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</p>
+      <p>{{ site.address.note }}</p>
+      <ul class="contact-list">
+        <li><span class="k">Front desk</span><a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
+        <li><span class="k">{{ site.phone_programs_name }}, juniors and lessons</span><a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
+      </ul>
+      <div class="btn-row mt-2">
+        <a class="btn btn--ball" href="https://www.google.com/maps/dir/?api=1&destination={{ (site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}" rel="noopener">Get directions</a>
+        <a class="btn btn--ghost" href="{{ '/contact/' | u }}">FAQ &amp; contact</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <div class="room">
-      <div>
-        <h2>The facility</h2>
-        <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
-        {% include "court-plan.njk" %}
-      </div>
-      <ul class="list-check">
-        {%- for f in site.facility %}
-        <li>{{ f }}</li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--navy">
-  <div class="wrap split">
+  <div class="wrap room">
     <div>
-      <h2>Seasonal courts, {{ policies.seasonal.season }}</h2>
-      <p class="lede">{{ policies.seasonal.intro }}</p>
+      <h2>The facility</h2>
+      <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
+      {% include "court-plan.njk" %}
     </div>
-    <div>
-      <ul class="list-check">
-        {%- for b in policies.seasonal.benefits %}
-        <li>{{ b }}</li>
-        {%- endfor %}
-      </ul>
-      <div class="btn-row mt-2">
-        <a class="btn btn--ball" href="{{ '/seasonal/' | u }}">Request a seasonal court</a>
-      </div>
-      <p class="small mt-1 muted">Subject to availability. We reply within {{ policies.seasonal.reply_time }}.</p>
-    </div>
+    <ul class="list-check">
+      {%- for f in site.facility %}
+      <li>{{ f }}</li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
@@ -106,7 +128,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
         <h2>Coaches</h2>
         <p class="lede">Certified coaches for adults and juniors, from first lessons to tournament prep.</p>
       </div>
-      <a class="btn btn--court" href="{{ '/lessons/' | u }}">Book a lesson</a>
+      <a class="btn btn--court" href="{{ '/lessons/' | u }}#request">Request a lesson</a>
     </div>
     <ul class="coach-big">
       {%- for c in coaches.coaches %}
@@ -117,38 +139,6 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
         <p>{{ c.focus }}</p>
       </li>
       {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--tint">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Your first visit</h2>
-    </div>
-    <ol class="visit">
-      <li><h3>Make a free CourtReserve account</h3><p>No membership fee. Wellhub members pick the Wellhub option.</p></li>
-      <li><h3>Book a court or an open play slot</h3><p>Paddles and balls are free to borrow.</p></li>
-      <li><h3>Arrive 5–10 minutes early</h3><p>Sign the yearly waiver at the front desk and you're set.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split">
-    <div>
-      <h2>Find us</h2>
-      <p class="findus-address">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</p>
-      <p class="muted">{{ site.address.note }}</p>
-      <div class="btn-row mt-2">
-        <a class="btn btn--court" href="https://www.google.com/maps/dir/?api=1&destination={{ (site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}" rel="noopener">Get directions</a>
-        <a class="btn btn--ghost" href="{{ '/contact/' | u }}">FAQ &amp; contact</a>
-      </div>
-    </div>
-    <ul class="contact-list">
-      <li><span class="k">Front desk</span><a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
-      <li><span class="k">{{ site.phone_programs_name }}, juniors and lessons</span><a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
-      <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
     </ul>
   </div>
 </section>

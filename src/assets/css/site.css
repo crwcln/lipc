@@ -432,3 +432,29 @@ h1, h2 { overflow-wrap: break-word; }
 @media (min-width: 760px) { .rules li { grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.6fr); align-items: baseline; } }
 .rules h3 { margin: 0; font-size: 1.15rem; }
 .rules p { margin: 0; color: var(--muted); }
+
+/* Home: task chooser. Each row is one big link to the thing people came to do. */
+.tasks { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.tasks li { border-bottom: 1px solid var(--line); }
+.task { display: grid; gap: .4rem 2.5rem; padding: 1.4rem 0; color: inherit; text-decoration: none; }
+@media (min-width: 800px) { .task { grid-template-columns: minmax(15rem, 1.1fr) minmax(0, 1.6fr) 13rem; align-items: center; padding: 1.5rem .25rem; } }
+.task h3 { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 700; font-stretch: 68%; text-transform: uppercase; line-height: 1; }
+.task p { margin: 0; color: var(--muted); max-width: 36em; }
+.task__go { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border: 1.5px solid var(--court); border-radius: 3px; color: var(--court); font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 1rem; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+@media (min-width: 800px) { .task__go { justify-self: end; } }
+.task:hover { color: inherit; }
+.task:hover h3 { color: var(--court); }
+.task:hover .task__go, .task:focus-visible .task__go { background: var(--court); color: var(--white); }
+.tasks li:first-child .task__go { background: var(--court); color: var(--white); }
+.tasks li:first-child .task:hover .task__go { background: var(--court-2); }
+
+/* Home: when and where, on the court-blue band */
+.when-where { display: grid; gap: 3rem clamp(2rem, 5vw, 5rem); align-items: end; }
+@media (min-width: 960px) { .when-where { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.where .findus-address { color: var(--white); }
+.where > p { color: #c9dcea; }
+.section--court .contact-list { border-top-color: rgba(255,255,255,.7); }
+.section--court .contact-list li { border-bottom-color: rgba(255,255,255,.2); }
+.section--court .contact-list .k { color: #c9dcea; }
+.section--court .contact-list a { color: var(--white); }
+.section--court .hours-big { font-size: clamp(3.2rem, 9vw, 8rem); }
