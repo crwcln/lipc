@@ -16,7 +16,7 @@ description: Book an indoor pickleball court in Melville, NY. Eight courts, open
         <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
         <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
       </div>
-      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span> · {{ site.address.street }}, {{ site.address.city }}</p>
+      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span><br>{{ site.address.street }}, {{ site.address.city }}</p>
     </div>
   </div>
 </section>
@@ -135,7 +135,7 @@ description: Book an indoor pickleball court in Melville, NY. Eight courts, open
       <li>
         <div class="coach-big__img"><img src="{{ c.photo | img(900) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}"></div>
         <h3>{{ c.name }}</h3>
-        <p class="creds">{{ c.credentials }}</p>
+        <p class="creds">{{ c.credentials | replace(" · ", ", ") }}</p>
         <p>{{ c.focus }}</p>
       </li>
       {%- endfor %}

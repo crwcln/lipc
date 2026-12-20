@@ -45,7 +45,7 @@ description: Private pickleball lessons in Melville, NY with PPR and IPTPA certi
         <img src="{{ c.photo | img(800) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}">
         <div class="person__body">
           <h3>{{ c.name }}</h3>
-          <p class="creds">{{ c.credentials }}</p>
+          <p class="creds">{{ c.credentials | replace(" · ", ", ") }}</p>
           <p>{{ c.bio }}</p>
           <p class="small muted"><strong>Good for:</strong> {{ c.focus }}</p>
         </div>

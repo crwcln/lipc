@@ -21,7 +21,7 @@ description: Directions, hours, phone numbers and answers to common questions ab
         <li><span class="k">{{ site.phone_programs_name }}: {{ site.phone_programs_note }}</span><a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
         <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li><span class="k">Hours</span><span>{{ site.hours.label }}</span><span class="small muted">{{ site.hours.note }}</span></li>
-        <li><span class="k">Social</span><span><a href="{{ site.instagram }}" rel="noopener">Instagram {{ site.instagram_handle }}</a> · <a href="{{ site.facebook }}" rel="noopener">Facebook</a></span></li>
+        <li><span class="k">Social</span><span><a href="{{ site.instagram }}" rel="noopener">Instagram {{ site.instagram_handle }}</a>, <a href="{{ site.facebook }}" rel="noopener">Facebook</a></span></li>
       </ul>
       <p class="mt-2"><a class="btn btn--court" href="https://www.google.com/maps/dir/?api=1&destination={{ (site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}" rel="noopener">Get directions</a></p>
     </div>

@@ -70,7 +70,7 @@
     var open = isOpenAt(date);
     document.querySelectorAll("[data-open-status]").forEach(function (el) {
       el.setAttribute("data-open", String(open));
-      el.textContent = open ? "Open now · until " + fmtHour(CLOSE) : "Closed now · opens at " + fmtHour(OPEN);
+      el.textContent = open ? "Open now until " + fmtHour(CLOSE) : "Closed now, opens at " + fmtHour(OPEN);
     });
   }
 
@@ -96,7 +96,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduce) {
     // Only the two moments that show something: the hours line and the court diagram.
-    var targets = document.querySelectorAll("main .hours-band, main .court-plan");
+    var targets = document.querySelectorAll("main .court-plan");
     var counts = new Map();
     targets.forEach(function (el) {
       var n = counts.get(el.parentNode) || 0;
