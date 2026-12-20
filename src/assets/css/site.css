@@ -194,7 +194,8 @@ input, select, textarea {
 textarea { min-height: 120px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--court-2); box-shadow: 0 0 0 3px rgba(109,63,174,.25); }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--err); }
-fieldset { border: 0; padding: 0; margin: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; }
 /* Choice buttons: a real radio or checkbox, visually hidden, styled through the span next to it. */
 .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
 .choices label { position: relative; display: inline-flex; cursor: pointer; }
@@ -319,3 +320,21 @@ body { overflow-x: clip; }
   .faq details[open] p { animation: rise .3s ease-out both; }
   .form-status:not([hidden]) { animation: rise .3s ease-out both; }
 }
+
+/* Loading screen (first page of a visit). Hidden unless the head script adds .is-loading. */
+.loader { display: none; }
+.is-loading .loader {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1.25rem;
+  background: #f9faff; /* the logo file's own background colour, so it has no visible box */
+  animation: loader-out .3s cubic-bezier(.2, .7, .2, 1) 2.5s forwards; /* failsafe if JS never finishes */
+}
+.is-loading .loader img { width: 72px; height: auto; animation: loader-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+.loader__bar { width: 96px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.loader__bar::after {
+  content: ""; display: block; height: 100%; background: var(--court); transform-origin: left;
+  animation: loader-bar .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+.is-loaded .loader { animation: loader-out .3s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes loader-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+@keyframes loader-bar { from { transform: scaleX(0); } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
