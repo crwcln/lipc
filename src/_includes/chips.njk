@@ -1,0 +1,16 @@
+{#- Tappable choice buttons in place of a <select>. Radio inputs underneath,
+    so keyboard, screen readers and Netlify Forms all work as normal.
+    options: list of strings. Each one is both the label and the submitted value. -#}
+{%- macro chips(name, legend, options, required=true, hint="", checked="") -%}
+<fieldset class="field"{% if required %} data-require-one{% endif %}>
+  <legend>{{ legend }}{% if required %} <span class="req">*</span>{% endif %}{% if hint %} <span class="hint">{{ hint }}</span>{% endif %}</legend>
+  <div class="choices">
+    {%- for o in options %}
+    <label><input type="radio" id="{{ name }}-{{ loop.index }}" name="{{ name }}" value="{{ o }}"{% if o == checked %} checked{% endif %}><span>{{ o }}</span></label>
+    {%- endfor %}
+  </div>
+  {%- if required %}
+  <p class="field-error small" hidden>Pick one</p>
+  {%- endif %}
+</fieldset>
+{%- endmacro -%}

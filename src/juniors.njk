@@ -5,6 +5,7 @@ nav: juniors
 title: Junior pickleball program
 description: Junior pickleball training in Melville, NY. Two-hour coached sessions on weekdays and weekends for beginner and advanced-beginner kids. Request a spot online.
 ---
+{% from "chips.njk" import chips %}
 <section class="page-hero">
   <div class="wrap">
     <h1>Junior program, {{ juniors.season }}</h1>
@@ -88,29 +89,20 @@ description: Junior pickleball training in Melville, NY. Two-hour coached sessio
         <div class="field"><label for="j-player">Player's name <span class="req">*</span></label><input id="j-player" name="player_name" required></div>
         <div class="field"><label for="j-age">Player's age <span class="req">*</span></label><input id="j-age" name="player_age" type="number" min="4" max="18" inputmode="numeric" required></div>
       </div>
-      <div class="field">
-        <label for="j-level">Experience <span class="req">*</span></label>
-        <select id="j-level" name="level" required>
-          <option value="">Choose one</option>
-          <option>Never played</option>
-          <option>Beginner</option>
-          <option>Advanced beginner</option>
-          <option>More experienced (ask about advanced training)</option>
-        </select>
-      </div>
+      {{ chips("level", "Experience", ["Never played", "Beginner", "Advanced beginner", "More experienced (ask about advanced training)"]) }}
       <fieldset class="field" data-require-one>
         <legend>Preferred times <span class="req">*</span> <span class="hint">Pick all that work</span></legend>
         <div class="choices">
           {%- for s in juniors.sessions %}{% set si = loop.index %}
           {%- for t in s.times %}
-          <label><input type="checkbox" id="j-t{{ si }}-{{ loop.index }}" name="times" value="{{ s.days }} {{ t }}"> {{ s.days | replace("Monday – Friday", "Weekdays") }} {{ t }}</label>
+          <label><input type="checkbox" id="j-t{{ si }}-{{ loop.index }}" name="times" value="{{ s.days }} {{ t }}"><span>{{ s.days | replace("Monday – Friday", "Weekdays") }} {{ t }}</span></label>
           {%- endfor %}
           {%- endfor %}
         </div>
-        <p class="field-error small" style="color:var(--err)" hidden>Pick at least one time</p>
+        <p class="field-error small" hidden>Pick at least one time</p>
       </fieldset>
       <div class="choices">
-        <label><input type="checkbox" id="j-summer" name="summer_camp" value="Yes"> Tell me about summer camp</label>
+        <label><input type="checkbox" id="j-summer" name="summer_camp" value="Yes"><span>Tell me about summer camp</span></label>
       </div>
       <div class="field">
         <label for="j-notes">Anything we should know?</label>

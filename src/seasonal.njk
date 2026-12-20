@@ -5,6 +5,7 @@ nav: seasonal
 title: Seasonal court requests
 description: Request a recurring weekly pickleball court for the Fall/Winter season at Long Island Pickleball Center. Same court, same time, discounted seasonal rate.
 ---
+{% from "chips.njk" import chips %}
 <section class="page-hero">
   <div class="wrap">
     <h1>Seasonal courts, {{ policies.seasonal.season }}</h1>
@@ -49,36 +50,11 @@ description: Request a recurring weekly pickleball court for the Fall/Winter sea
         <div class="field"><label for="s-phone">Phone <span class="req">*</span></label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required></div>
       </div>
       <div class="field"><label for="s-email">Email (the one on your CourtReserve account) <span class="req">*</span></label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+      {{ chips("day", "Day", ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) }}
+      {{ chips("start_time", "Start time", ["7 AM", "8 AM", "9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM", "8 PM", "9 PM", "10 PM"]) }}
       <div class="row">
-        <div class="field">
-          <label for="s-day">Day <span class="req">*</span></label>
-          <select id="s-day" name="day" required>
-            <option value="">Choose a day</option>
-            <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-time">Start time <span class="req">*</span></label>
-          <select id="s-time" name="start_time" required>
-            <option value="">Choose a time</option>
-            {%- set times = ["7:00 AM","8:00 AM","9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM","8:00 PM","9:00 PM","10:00 PM"] %}
-            {%- for t in times %}<option>{{ t }}</option>{% endfor %}
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="s-length">Length <span class="req">*</span></label>
-          <select id="s-length" name="length" required>
-            <option value="">Choose a length</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-courts">Number of courts <span class="req">*</span></label>
-          <select id="s-courts" name="courts" required>
-            <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
-          </select>
-        </div>
+        {{ chips("length", "Length", ["1 hour", "1.5 hours", "2 hours"]) }}
+        {{ chips("courts", "Number of courts", ["1", "2", "3", "4", "5+"]) }}
       </div>
       <div class="field">
         <label for="s-backup">Backup day and time <span class="hint">In case your first choice is taken</span></label>

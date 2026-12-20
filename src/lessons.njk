@@ -5,6 +5,7 @@ nav: lessons
 title: Private pickleball lessons
 description: Private pickleball lessons in Melville, NY with PPR and IPTPA certified coaches. $120 an hour or $500 for five hours. Request a lesson online.
 ---
+{% from "chips.njk" import chips %}
 <section class="page-hero">
   <div class="wrap">
     <h1>Private lessons</h1>
@@ -64,37 +65,11 @@ description: Private pickleball lessons in Melville, NY with PPR and IPTPA certi
         <div class="field"><label for="l-phone">Phone <span class="req">*</span></label><input id="l-phone" name="phone" type="tel" autocomplete="tel" required></div>
       </div>
       <div class="field"><label for="l-email">Email <span class="req">*</span></label><input id="l-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="row">
-        <div class="field">
-          <label for="l-level">Your level <span class="req">*</span></label>
-          <select id="l-level" name="level" required>
-            <option value="">Choose one</option>
-            <option>Never played</option>
-            <option>Beginner</option>
-            <option>Advanced beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="l-package">Lesson option <span class="req">*</span></label>
-          <select id="l-package" name="package" required>
-            <option value="">Choose one</option>
-            {%- for p in lessons.packages %}
-            <option>{{ p.name }} (${{ p.price | money }})</option>
-            {%- endfor %}
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="l-coach">Preferred coach</label>
-        <select id="l-coach" name="coach">
-          <option>No preference</option>
-          {%- for c in coaches.coaches %}
-          <option>{{ c.name }}</option>
-          {%- endfor %}
-        </select>
-      </div>
+      {{ chips("level", "Your level", ["Never played", "Beginner", "Advanced beginner", "Intermediate", "Advanced"]) }}
+      {%- set pkgs = [] %}{% for p in lessons.packages %}{% set pkgs = (pkgs.push(p.name + " ($" + (p.price | money) + ")"), pkgs) %}{% endfor %}
+      {{ chips("package", "Lesson option", pkgs) }}
+      {%- set coachOpts = ["No preference"] %}{% for c in coaches.coaches %}{% set coachOpts = (coachOpts.push(c.name), coachOpts) %}{% endfor %}
+      {{ chips("coach", "Preferred coach", coachOpts, false, "", "No preference") }}
       <div class="field">
         <label for="l-avail">When can you play? <span class="req">*</span> <span class="hint">Days and times that usually work for you</span></label>
         <textarea id="l-avail" name="availability" required placeholder="e.g. Tuesday or Thursday evenings after 6, Saturday mornings"></textarea>
