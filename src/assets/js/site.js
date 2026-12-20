@@ -133,23 +133,53 @@
   }
 
   /* Forms (Netlify Forms) -------------------------------------------- */
+  /* Show an error right under a field and tie it to the field for screen readers. */
+  function fieldError(el, text) {
+    var id = (el.id || el.name) + "-error";
+    var msg = document.getElementById(id);
+    if (!text) {
+      if (msg) msg.hidden = true;
+      el.removeAttribute("aria-describedby");
+      return;
+    }
+    if (!msg) {
+      msg = document.createElement("p");
+      msg.id = id;
+      msg.className = "field-error small";
+      el.insertAdjacentElement("afterend", msg);
+    }
+    msg.textContent = text;
+    msg.hidden = false;
+    el.setAttribute("aria-describedby", id);
+  }
+  function errorText(el) {
+    if (el.validity.valueMissing) return "Please fill this in";
+    if (el.validity.typeMismatch && el.type === "email") return "Enter an email like name@example.com";
+    if (el.validity.rangeUnderflow || el.validity.rangeOverflow) return "Enter an age between " + el.min + " and " + el.max;
+    return el.validationMessage;
+  }
+
   function validate(form) {
     var firstBad = null;
     form.querySelectorAll("input, select, textarea").forEach(function (el) {
       if (el.type === "checkbox" || el.type === "radio" || el.type === "hidden" || el.name === "bot-field") return;
       var bad = !el.checkValidity();
       el.setAttribute("aria-invalid", String(bad));
+      fieldError(el, bad ? errorText(el) : "");
       if (bad && !firstBad) firstBad = el;
     });
     form.querySelectorAll("fieldset[data-require-one]").forEach(function (fs) {
       var any = fs.querySelector("input:checked");
       var msg = fs.querySelector(".field-error");
-      if (msg) msg.hidden = !!any;
+      if (msg) {
+        if (!msg.id) msg.id = (fs.querySelector("input").name || "choice") + "-error";
+        msg.hidden = !!any;
+        if (any) fs.removeAttribute("aria-describedby"); else fs.setAttribute("aria-describedby", msg.id);
+      }
       if (!any && !firstBad) firstBad = fs.querySelector("input");
     });
     if (firstBad) {
       firstBad.focus();
-      if (firstBad.reportValidity) firstBad.reportValidity();
       return false;
     }
     return true;
@@ -188,7 +218,7 @@
     });
     form.querySelectorAll("input, select, textarea").forEach(function (el) {
       el.addEventListener("input", function () {
-        if (el.getAttribute("aria-invalid") === "true" && el.checkValidity()) el.setAttribute("aria-invalid", "false");
+        if (el.getAttribute("aria-invalid") === "true" && el.checkValidity()) { el.setAttribute("aria-invalid", "false"); fieldError(el, ""); }
       });
     });
 
