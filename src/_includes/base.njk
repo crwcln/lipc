@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} | Indoor pickleball in Melville, NY{% endif %}</title>
-{% if preview %}<meta name="claude:search" content="Website for Long Island Pickleball Center, an eight-court indoor pickleball facility in Melville, New York. Visitors check hours, book courts through CourtReserve, request private lessons, junior training or seasonal courts, and find directions. Deep purple and lime design matching the facility with photos of the courts, coaches and junior players.">{% endif %}
+{% if preview %}<meta name="claude:search" content="Website for Long Island Pickleball Center, an eight-court indoor pickleball facility in Melville, New York. Visitors check hours, book courts through CourtReserve, request private lessons, junior training or seasonal courts, and find directions. White pages with the facility's own purple and lime with photos of the courts, coaches and junior players.">{% endif %}
 <meta name="description" content="{{ description }}">
 {% if not preview %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
 <meta property="og:type" content="website">
@@ -15,9 +15,7 @@
 <meta name="theme-color" content="#23123a">
 <link rel="icon" href="{{ '/favicon.png' | u }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | u }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/fonts/instrument-sans.css' | u }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | u }}">
 <script>
 /* Loading screen: first page of a visit only, at most ~1.2s, skipped for reduced motion.
@@ -76,7 +74,7 @@
   <div class="wrap">
     <a class="brand" href="{{ '/' | u }}" aria-label="{{ site.name }}, home">
       <img src="{{ site.logo | img }}" alt="" width="32" height="56">
-      <span>Long Island Pickleball Center<small>Melville, NY</small></span>
+      <span>Long Island Pickleball Center<small>Melville, New York</small></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -137,7 +135,7 @@
 
 <div class="mobile-book">
   <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
-  <a class="btn btn--ghost" style="color:#fff" href="tel:{{ site.phone_front_desk | tel }}">Call</a>
+  <a class="btn btn--ghost" href="tel:{{ site.phone_front_desk | tel }}">Call</a>
 </div>
 
 <script src="{{ '/assets/js/site.js' | u }}"></script>

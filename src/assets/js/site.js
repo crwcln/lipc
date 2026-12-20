@@ -91,53 +91,6 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* Scroll reveal ---------------------------------------------------- *
-   * Content stays visible unless this runs successfully. */
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduce) {
-    var targets = document.querySelectorAll(
-      "main .section-head, main .ways li, main .card, main .person, main .roster li, " +
-      "main .steps li, main .faq details, main .form, main .list-check, main .contact-list, main .notice, main aside"
-    );
-    var counts = new Map();
-    targets.forEach(function (el) {
-      var n = counts.get(el.parentNode) || 0;
-      counts.set(el.parentNode, n + 1);
-      el.setAttribute("data-reveal", "");
-      el.style.setProperty("--d", Math.min(n, 5) * 70 + "ms");
-    });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    document.documentElement.classList.add("anim");
-    targets.forEach(function (el) { io.observe(el); });
-    var revealAll = function () { targets.forEach(function (el) { el.classList.add("in"); }); };
-    // Fast scrolls can skip past an element between observer checks. Anything
-    // that is at or above the bottom of the screen must be visible, always.
-    var pending = false;
-    var revealPassed = function () {
-      pending = false;
-      var limit = window.innerHeight;
-      targets.forEach(function (el) {
-        if (!el.classList.contains("in") && el.getBoundingClientRect().top < limit) {
-          el.classList.add("in"); io.unobserve(el);
-        }
-      });
-    };
-    window.addEventListener("scroll", function () {
-      if (!pending) { pending = true; requestAnimationFrame(revealPassed); }
-    }, { passive: true });
-    revealPassed();
-    window.addEventListener("beforeprint", revealAll);
-    // Safety net: if nothing has revealed after 3s, the observer isn't working. Show everything.
-    setTimeout(function () { if (!document.querySelector("[data-reveal].in")) revealAll(); }, 3000);
-    // Jumping to an anchor (e.g. #request) should never land on hidden content.
-    window.addEventListener("hashchange", revealAll);
-    if (location.hash) revealAll();
-  }
-
   /* Forms (Netlify Forms) -------------------------------------------- */
   function validate(form) {
     var firstBad = null;

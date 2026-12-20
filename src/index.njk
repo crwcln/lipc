@@ -4,17 +4,22 @@ permalink: "{{ 'index' | perma }}"
 nav: home
 description: Long Island Pickleball Center has eight indoor pickleball courts in Melville, NY, open 7 AM to midnight every day. Book a court, join open play, take a lesson or sign up for junior training.
 ---
-<section class="hero">
-  <img class="hero__img" src="{{ site.hero_image | img(1600) }}" alt="" fetchpriority="high">
-  <div class="wrap">
-    <span class="status" data-open-status>{{ site.hours.label }}</span>
+<section class="opening">
+  <div class="opening__photo">
+    <img src="{{ site.hero_image | img(2000) }}" alt="{{ site.hero_image_alt }}" fetchpriority="high">
+  </div>
+  <div class="wrap opening__text">
     <h1>Indoor pickleball in Melville, open every day</h1>
-    <p class="lede">Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach.</p>
-    <div class="btn-row">
-      <a class="btn btn--ball" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
-      <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
+    <div class="opening__side">
+      <p>Eight dedicated courts with high ceilings, air conditioning in summer and heat in winter. Book a court for your group, drop into open play, or work with a coach.</p>
+      <div>
+      <div class="btn-row">
+        <a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Book a court</a>
+        <a class="btn btn--ghost" href="{{ site.courtreserve_events }}" rel="noopener">See open play times</a>
+      </div>
+      <p class="opening__meta"><span class="status" data-open-status>{{ site.hours.label }}</span><br>Paddles and balls are free to borrow, and you don't need a membership.</p>
+      </div>
     </div>
-    <p class="hero-note">{{ site.address.street }}, {{ site.address.city }}. Paddles and balls are free to borrow, and you don't need a membership.</p>
   </div>
 </section>
 
@@ -48,8 +53,23 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
   </div>
 </section>
 
-<section class="section section--white">
-  <div class="wrap split">
+<section class="section">
+  <div class="wrap hours-band">
+    {%- set hp = site.hours.label.split(", ") %}
+    <h2 class="hours-big">{{ hp[0] | escape | replace(" AM", "&nbsp;AM") | replace(" PM", "&nbsp;PM") | replace(" – ", "&nbsp;– ") | safe }}{% if hp[1] %}<span>{{ hp[1] }}</span>{% endif %}</h2>
+    <div class="hours-band__notes">
+      <p>{{ site.hours.note }}</p>
+      <p>You'll see the exact court price in CourtReserve before you pay.</p>
+      <p><a class="btn btn--court" href="{{ site.courtreserve_book }}" rel="noopener">Check open courts</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap room">
+    <figure>
+      <img src="{{ site.hero_image | img(1500) }}" alt="" loading="lazy">
+    </figure>
     <div>
       <h2>The facility</h2>
       <p class="lede">Every court here is a dedicated pickleball court. Five of the eight are extra wide, so there's room to chase down a lob.</p>
@@ -58,12 +78,6 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
         <li>{{ f }}</li>
         {%- endfor %}
       </ul>
-    </div>
-    <div class="card">
-      <h3>Hours</h3>
-      <p class="price" style="font-size:2.2rem">{{ site.hours.label }}</p>
-      <p class="muted small">{{ site.hours.note }}</p>
-      <p class="small muted mt-1">You'll see the exact court price in CourtReserve before you pay.</p>
     </div>
   </div>
 </section>
@@ -83,7 +97,7 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
       <div class="btn-row mt-2">
         <a class="btn btn--ball" href="{{ '/seasonal/' | u }}">Request a seasonal court</a>
       </div>
-      <p class="small mt-1" style="color:#c4b8d6">Subject to availability. We reply within {{ policies.seasonal.reply_time }}.</p>
+      <p class="small mt-1 muted">Subject to availability. We reply within {{ policies.seasonal.reply_time }}.</p>
     </div>
   </div>
 </section>
@@ -94,43 +108,50 @@ description: Long Island Pickleball Center has eight indoor pickleball courts in
       <h2>Coaches</h2>
       <p class="lede">Certified coaches for adults and juniors, from first lessons to tournament prep.</p>
     </div>
-    <div class="grid grid-3">
+    <ul class="coach-roll">
       {%- for c in coaches.coaches %}
-      <article class="person">
-        <img src="{{ c.photo | img(800) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}">
-        <div class="person__body">
+      <li>
+        <img src="{{ c.photo | img(400) }}" alt="Coach {{ c.name }}" loading="lazy" style="object-position: {{ c.photo_focus or 'center top' }}">
+        <div>
           <h3>{{ c.name }}</h3>
           <p class="creds">{{ c.credentials }}</p>
-          <p class="small">{{ c.focus }}</p>
+          <p>{{ c.focus }}</p>
         </div>
-      </article>
+      </li>
       {%- endfor %}
-    </div>
+    </ul>
     <p class="mt-2"><a class="btn btn--court" href="{{ '/lessons/' | u }}">Book a lesson</a></p>
   </div>
 </section>
 
-<section class="section section--white">
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your first visit</h2>
+    </div>
+    <ol class="visit">
+      <li><h3>Make a free CourtReserve account</h3><p>No membership fee. Wellhub members pick the Wellhub option.</p></li>
+      <li><h3>Book a court or an open play slot</h3><p>Paddles and balls are free to borrow.</p></li>
+      <li><h3>Arrive 5–10 minutes early</h3><p>Sign the yearly waiver at the front desk and you're set.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap split">
     <div>
       <h2>Find us</h2>
-      <ul class="contact-list">
-        <li><span class="k">Address</span><span>{{ site.address.street }}, {{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</span><span class="small muted">{{ site.address.note }}</span></li>
-        <li><span class="k">Front desk</span><a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
-        <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-      </ul>
+      <p class="findus-address">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.state }} {{ site.address.zip }}</p>
+      <p class="muted">{{ site.address.note }}</p>
       <div class="btn-row mt-2">
         <a class="btn btn--court" href="https://www.google.com/maps/dir/?api=1&destination={{ (site.address.street + ', ' + site.address.city + ', ' + site.address.state + ' ' + site.address.zip) | urlencode }}" rel="noopener">Get directions</a>
         <a class="btn btn--ghost" href="{{ '/contact/' | u }}">FAQ &amp; contact</a>
       </div>
     </div>
-    <div class="card">
-      <h3>Your first visit</h3>
-      <ol class="steps mt-1">
-        <li><strong>Make a free CourtReserve account</strong>No membership fee. Wellhub members pick the Wellhub option.</li>
-        <li><strong>Book a court or an open play slot</strong>Paddles and balls are free to borrow.</li>
-        <li><strong>Arrive 5–10 minutes early</strong>Sign the yearly waiver at the front desk and you're set.</li>
-      </ol>
-    </div>
+    <ul class="contact-list">
+      <li><span class="k">Front desk</span><a href="tel:{{ site.phone_front_desk | tel }}">{{ site.phone_front_desk }}</a></li>
+      <li><span class="k">{{ site.phone_programs_name }}, juniors and lessons</span><a href="tel:{{ site.phone_programs | tel }}">{{ site.phone_programs }}</a></li>
+      <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    </ul>
   </div>
 </section>
